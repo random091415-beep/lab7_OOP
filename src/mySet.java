@@ -33,7 +33,17 @@ public class mySet<E> implements Set<E> {
 
     @Override
     public Object[] toArray() {
-        return new Object[0];
+
+        Object[] arr = new Object[size()];
+
+        int index = 0;
+
+        for (E element : this) {
+            arr[index] = element;
+            index++;
+        }
+
+        return arr;
     }
 
     @Override
@@ -100,6 +110,7 @@ public class mySet<E> implements Set<E> {
 
         return changed;
     }
+
     @Override
     public void clear() {
         map.clear();
@@ -122,6 +133,38 @@ public class mySet<E> implements Set<E> {
         }
 
         return changed;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+
+        if (this == o) {
+            return true;
+        }
+
+        if (!(o instanceof Set<?> other)) {
+            return false;
+        }
+
+        if (this.size() != other.size()) {
+            return false;
+        }
+
+        return this.containsAll(other);
+    }
+
+    @Override
+    public int hashCode() {
+
+        int hash = 0;
+
+        for (E element : this) {
+            if (element != null) {
+                hash += element.hashCode();
+            }
+        }
+
+        return hash;
     }
 }
 
